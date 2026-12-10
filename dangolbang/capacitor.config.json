@@ -1,0 +1,33 @@
+{
+  "appId": "com.weaveapp.dangolbang",
+  "appName": "단골방",
+  "webDir": "www",
+  "server": {
+    "url": "https://dangolbang.kr/",
+    "cleartext": false,
+    "allowNavigation": [
+      "dangolbang.kr",
+      "*.dangolbang.kr",
+      "qmwaraittiurkynszjts.supabase.co",
+      "*.supabase.co",
+      "t1.daumcdn.net",
+      "postcode.map.daum.net",
+      "*.daum.net"
+    ]
+  },
+  "ios": {
+    "contentInset": "always",
+    "allowsLinkPreview": false,
+    "scrollEnabled": true,
+    "preferredContentMode": "mobile"
+  },
+  "plugins": {
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
+    }
+  }
+}

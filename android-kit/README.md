@@ -29,3 +29,22 @@
 | yaja_gal_15g | boss_gal_15g | 내 갤러리 15GB · 1년 | 9,900원 |
 
 `<앱>/PlayIcon_512.png` = 플레이 스토어 아이콘.
+
+---
+
+# 🏠 단골방 (2026-12-10)
+
+| 앱 | 패키지 | 폴더 | 첫 화면 | 실행 파일 |
+|---|---|---|---|---|
+| 단골방 | com.weaveapp.dangolbang | C:\dangolbang-app | https://dangolbang.kr/ | apply-dangolbang.bat |
+
+순서는 위와 같습니다.
+1. `C:\dantok-app` 폴더를 통째로 복사 → 이름을 `C:\dangolbang-app` 으로.
+2. Firebase(단톡방과 같은 프로젝트) → 앱 추가 → Android → 패키지 `com.weaveapp.dangolbang` → `google-services.json` 을 `C:\dangolbang-app\android\app\` 에 넣기. ⚠ 채팅에 붙이지 마세요.
+3. `apply-dangolbang.bat` 두 번 눌러 실행 → 끝에 DONE.
+4. Android Studio → `C:\dangolbang-app\android` 열기 → Sync → Build → Generate Signed App Bundle
+   → 새 앱이라 **Create new** → `C:\keys\Dangolbang-upload.jks` (다음부터는 Choose existing).
+
+바뀌는 것: 패키지 · 버전 1 (1.0) · 이름 「단골방」 · 아이콘 · 시작 그림 · 첫 화면 dangolbang.kr · 이름표 `DGBApp`(화면이 이것으로 단골방 앱인 줄 압니다).
+
+플레이 콘솔 인앱 상품(내부 테스트에 AAB 를 올린 뒤 등록): dangolbang_room_1y 9,900 · dangolbang_plus_1y 19,800 · dangolbang_premium_1y 33,000 · dangolbang_voice_300 3,300 · dangolbang_video_100 3,300 · dangolbang_store_1g 1,100.

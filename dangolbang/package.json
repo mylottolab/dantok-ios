@@ -1,0 +1,12 @@
+{
+  "name": "dangolbang-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "단골방 아이폰 앱 껍데기 (https://dangolbang.kr/)",
+  "dependencies": {
+    "@capacitor/cli": "^8.5.1",
+    "@capacitor/core": "^8.5.1",
+    "@capacitor/ios": "^8.5.1",
+    "@capacitor/push-notifications": "^8.1.2"
+  }
+}

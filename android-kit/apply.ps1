@@ -1,13 +1,17 @@
-# YajaTime / BossRepublic Android kit - applies onto a copy of C:\dantok-app
+# YajaTime / BossRepublic / Dangolbang Android kit - applies onto a copy of C:\dantok-app
 #   apply-yaja.bat  -> C:\yajatime-app      (com.weaveapp.yajatime,     https://dantok.kr/yaja/)
 #   apply-boss.bat  -> C:\bossrepublic-app  (com.weaveapp.bossrepublic, https://dantok.kr/boss/)
+#   apply-dangolbang.bat -> C:\dangolbang-app (com.weaveapp.dangolbang, https://dangolbang.kr/)  2026-12-10
 # Before: copy the whole folder C:\dantok-app -> C:\yajatime-app (or C:\bossrepublic-app)
-param([Parameter(Mandatory=$true)][ValidateSet('yaja','boss')][string]$App)
+param([Parameter(Mandatory=$true)][ValidateSet('yaja','boss','dangolbang')][string]$App)
 $ErrorActionPreference = 'Stop'
 $K = Split-Path -Parent $MyInvocation.MyCommand.Path
 if ($App -eq 'yaja') {
   $R = 'C:\yajatime-app'; $ID = 'com.weaveapp.yajatime'; $URL = 'https://dantok.kr/yaja/'; $UA = 'DTApp/yaja'; $EN = 'YajaTime'
   $NAME = '&#xC57C;&#xC790;&#xD0C0;&#xC784;&#xACF5;&#xD654;&#xAD6D;'
+} elseif ($App -eq 'dangolbang') {
+  $R = 'C:\dangolbang-app'; $ID = 'com.weaveapp.dangolbang'; $URL = 'https://dangolbang.kr/'; $UA = 'DGBApp'; $EN = 'Dangolbang'
+  $NAME = '&#xB2E8;&#xACE8;&#xBC29;'
 } else {
   $R = 'C:\bossrepublic-app'; $ID = 'com.weaveapp.bossrepublic'; $URL = 'https://dantok.kr/boss/'; $UA = 'DTApp/boss'; $EN = 'BossRepublic'
   $NAME = 'BOSS&#xACF5;&#xD654;&#xAD6D;'
@@ -47,6 +51,9 @@ foreach ($p in @("$T\src\main\assets\capacitor.config.json", "$R\capacitor.confi
   $s = [regex]::Replace($s, '"appId"\s*:\s*"[^"]*"', '"appId": "' + $ID + '"')
   $s = [regex]::Replace($s, '"appName"\s*:\s*"[^"]*"', '"appName": "' + $EN + '"')
   $s = [regex]::Replace($s, '"url"\s*:\s*"https://dantok\.kr/?[^"]*"', '"url": "' + $URL + '"')
+  if ($App -eq 'dangolbang') {   # other web address: let the app open dangolbang.kr (and the Daum address search) instead of dantok.kr
+    $s = $s -replace '"dantok\.kr"', '"dangolbang.kr"' -replace '"\*\.dantok\.kr"', '"*.dangolbang.kr", "t1.daumcdn.net", "postcode.map.daum.net", "*.daum.net"'
+  }
   if ($s -match '"appendUserAgent"') { $s = [regex]::Replace($s, '"appendUserAgent"\s*:\s*"[^"]*"', '"appendUserAgent": "' + $UA + '"') }
   else { $s = $s -replace '^\s*\{', ('{' + "`n" + '  "appendUserAgent": "' + $UA + '",') }
   [IO.File]::WriteAllText($p, $s, $utf8); Write-Host "$p done"
