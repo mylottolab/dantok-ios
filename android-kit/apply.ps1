@@ -61,6 +61,15 @@ foreach ($p in @("$T\src\main\assets\capacitor.config.json", "$R\capacitor.confi
 $a = "$T\src\main\assets\capacitor.config.json"
 if (-not (Select-String -Path $a -Pattern ([regex]::Escape($URL)) -Quiet)) { Write-Host "WARNING: first page address was not changed in $a - tell Claude what its server url line says" }
 
+# 4b) dangolbang: calls (microphone / camera) - add the permissions if the copied app does not have them yet
+if ($App -eq 'dangolbang') {
+  $p = "$T\src\main\AndroidManifest.xml"; $s = [IO.File]::ReadAllText($p)
+  foreach ($perm in @('android.permission.RECORD_AUDIO', 'android.permission.MODIFY_AUDIO_SETTINGS', 'android.permission.CAMERA', 'android.permission.POST_NOTIFICATIONS')) {
+    if ($s -notmatch [regex]::Escape($perm)) { $s = $s -replace '(<application)', ('<uses-permission android:name="' + $perm + '" />' + "`n    " + '$1'); Write-Host "added $perm" }
+  }
+  [IO.File]::WriteAllText($p, $s, $utf8)
+}
+
 # 5) check google-services.json
 if (-not (Test-Path "$T\google-services.json")) { Write-Host "WARNING: google-services.json missing in $T" }
 elseif (-not (Select-String -Path "$T\google-services.json" -Pattern $ID -Quiet)) { Write-Host "WARNING: google-services.json does not include $ID - download it again from Firebase (after adding the Android app $ID)" }

@@ -40,9 +40,9 @@ d['UIRequiredDeviceCapabilities'] = ['arm64']
 d['UISupportedInterfaceOrientations'] = ['UIInterfaceOrientationPortrait']
 d.pop('UISupportedInterfaceOrientations~ipad', None)
 d['UIBackgroundModes'] = ['remote-notification']   # 단골방: 알림만
-d['NSCameraUsageDescription'] = '가게 사진 · 특가 상품 사진을 찍어 올릴 때 카메라를 씁니다.'
+d['NSCameraUsageDescription'] = '영상 통화를 하거나 가게 · 특가 상품 사진을 찍어 올릴 때 카메라를 씁니다.'
 d['NSLocationWhenInUseUsageDescription'] = '「내 주변」에서 가까운 단골방을 찾을 때만 지금 위치를 씁니다. 위치는 저장하지 않습니다.'
-d['NSMicrophoneUsageDescription'] = '음성 메시지를 녹음하거나 동영상을 찍을 때 마이크를 씁니다.'
+d['NSMicrophoneUsageDescription'] = '단골방에서 사장님 · 단골과 번호 없이 통화할 때 마이크를 씁니다.'
 d['NSPhotoLibraryUsageDescription'] = '가게 사진 · 특가 상품 사진을 올리려면 사진 보관함을 엽니다.'
 d['NSPhotoLibraryAddUsageDescription'] = '단골방에서 받은 사진을 휴대폰에 저장할 때 씁니다.'
 d['ITSAppUsesNonExemptEncryption'] = False
