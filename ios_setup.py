@@ -40,8 +40,8 @@ d['UIRequiredDeviceCapabilities'] = ['arm64']
 d['UISupportedInterfaceOrientations'] = ['UIInterfaceOrientationPortrait']
 d.pop('UISupportedInterfaceOrientations~ipad', None)
 d['UIBackgroundModes'] = ['remote-notification']   # 단톡방: 알림만 (전화 없음)
-d['NSCameraUsageDescription'] = '단톡방에 사진 · 동영상을 찍어 올리거나 프로필 사진을 찍을 때 카메라를 씁니다.'
-d['NSMicrophoneUsageDescription'] = '음성 메시지를 녹음하거나 동영상을 찍을 때 마이크를 씁니다.'
+d['NSCameraUsageDescription'] = '단톡방에 사진 · 동영상을 찍어 올리거나 프로필 사진을 찍을 때 · 영상 통화를 할 때 카메라를 씁니다.'
+d['NSMicrophoneUsageDescription'] = '방 사람과 번호 없이 통화하거나, 음성 메시지를 녹음하거나, 동영상을 찍을 때 마이크를 씁니다.'
 d['NSPhotoLibraryUsageDescription'] = '단톡방과 내 갤러리에 사진 · 동영상을 올리려면 사진 보관함을 엽니다.'
 d['NSPhotoLibraryAddUsageDescription'] = '단톡방에서 받은 사진을 휴대폰에 저장할 때 씁니다.'
 d['ITSAppUsesNonExemptEncryption'] = False
@@ -55,7 +55,7 @@ if 'CODE_SIGN_ENTITLEMENTS' not in s:
     s = s.replace(key, key + '\t\t\t\tCODE_SIGN_ENTITLEMENTS = App/App.entitlements;\n')
 s = s.replace('TARGETED_DEVICE_FAMILY = "1,2";', 'TARGETED_DEVICE_FAMILY = 1;')
 # 🔴 앱 버전(App Store 에 보이는 번호). 1.0 심사 통과 뒤 첫 업데이트 = 1.1
-APP_VERSION = '1.2'   # 🔴 2026-11-29 AI 통역 (통역 시간 30분 · 60분 앱 내 구입 첫 제출)
+APP_VERSION = '1.3'   # 1.3: 번호 없는 통화 · 구내 공중전화 · 쪽지 · 스피커 (2026-12-11)
 s = re.sub(r'MARKETING_VERSION = [^;]+;', 'MARKETING_VERSION = ' + APP_VERSION + ';', s)
 open(p, 'w').write(s)
 print(APP_NAME + ' iOS 설정을 넣었습니다 (' + APP_ID + ')')

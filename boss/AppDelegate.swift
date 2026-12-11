@@ -2,6 +2,7 @@ import UIKit
 import WebKit
 import UserNotifications
 import StoreKit
+import AVFoundation
 import Capacitor
 import FirebaseCore
 import FirebaseMessaging
@@ -111,7 +112,9 @@ final class DantokWeb: NSObject, WKScriptMessageHandler {
         storeConsume: function(token){ post({ act: 'storeConsume', token: String(token || '') }); },
         storeFlush: function(){ post({ act: 'storeFlush' }); },
         storeRecover: function(){ post({ act: 'storeFlush' }); },
-        openNotificationSettings: function(){ post({ act: 'openSettings' }); }
+        openNotificationSettings: function(){ post({ act: 'openSettings' }); },
+        setSpeaker: function(on){ post({ act: 'speaker', on: !!on }); },
+        callAudioEnd: function(){ post({ act: 'speaker', on: false }); }
       };
     })();
     """#
@@ -138,6 +141,13 @@ final class DantokWeb: NSObject, WKScriptMessageHandler {
         case "storeBuy": AliasStore.shared.buy(sku: (m["sku"] as? String) ?? "", account: (m["account"] as? String) ?? "")
         case "storeConsume": AliasStore.shared.consume(token: (m["token"] as? String) ?? "")
         case "storeFlush": AliasStore.shared.flush()
+        case "speaker":   // 🔈 2026-12-11 통화 중 스피커 ↔ 귀에 대기 (번호 없는 통화 · 구내 공중전화)
+            let on = (m["on"] as? Bool) ?? false
+            let ses = AVAudioSession.sharedInstance()
+            do {
+                if ses.category != .playAndRecord { try ses.setCategory(.playAndRecord, mode: .voiceChat, options: [.allowBluetooth, .allowBluetoothA2DP]) }
+                try ses.overrideOutputAudioPort(on ? .speaker : .none)
+            } catch { NSLog("[speaker] %@", error.localizedDescription) }
         case "openSettings":
             if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) }
         default: break
